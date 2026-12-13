@@ -12,7 +12,7 @@ class Docking:
     def __init__(
         self,
         protein_obj,
-        list_ligand_obj,
+        list_ligand_obj,#它接收的是配体对象的集合
         docking_specs_obj,
         docking_output_path,
         frozen_data_filepath=None,
@@ -107,6 +107,8 @@ class Docking:
             temp_list_results_df.append(df)
             temp_list_master_df.append(master_df)
 
+        #这就是整个 Pipeline 中非常重要的软件设计思想。
+        #前一个模块产生的数据，可以直接作为后一个模块的输入。
         self.results_dataframe = pd.concat(temp_list_results_df)
         self.master_df = pd.concat(temp_list_master_df)
         self.results_dataframe.to_csv(docking_output_path / "Results_Summary.csv")

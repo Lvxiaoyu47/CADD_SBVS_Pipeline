@@ -77,3 +77,12 @@ class LigandSimilaritySearch:
             analogs_dict[new_analog_object.cid] = new_analog_object
 
         ligand_obj.analogs = analogs_dict
+#analogs 实际上是一个 Python 字典。
+#它的结构可以简化理解为：
+'''analogs = {
+    "1001": ligand_object_1,
+    "1002": ligand_object_2,
+    "1003": ligand_object_3
+}'''
+#Key（键）是化合物的 CID。
+#Value（值）是对应的 Ligand 实例对象。

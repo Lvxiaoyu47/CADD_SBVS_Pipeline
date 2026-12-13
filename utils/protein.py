@@ -58,6 +58,13 @@ class Protein:
                 protein_info[protein_property],
             )
 
+#Python 允许我们像调用函数一样调用一个对象。
+#前提是这个对象所属的类定义了相应的 __call__() 方法。
+
+#特殊方法	什么时候调用	作用
+#__init__()	创建实例时	初始化对象
+#__call__()	像函数一样调用实例时	执行类中事先定义的操作
+#这种前后带有两个下划线的方法，通常称为特殊方法（Special Methods），也经常被称为魔术方法。
     def __call__(self):
         for protein_property in self.Consts.Properties:
             if hasattr(self, protein_property.name.lower()):
