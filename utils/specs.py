@@ -1,13 +1,18 @@
 from enum import Enum
+#导入枚举类，用于管理固定的参数选项
 from pathlib import Path
 
 import numpy as np
+#导入 NumPy，这里主要涉及缺失值判断
 
 from .consts import Consts
+#导入项目自己定义的常量类
 from .helpers import io
+#导入项目自己编写的文件读写模块
 
 
 class Specs:
+    #枚举类 Enum
     class BindingSiteDefaults(Enum):
         DEFINITION_METHOD = Consts.BindingSite.DefinitionMethods.DETECTION
         DETECTION_METHOD = Consts.BindingSite.DetectionMethods.DOGSITESCORER
@@ -53,9 +58,13 @@ class Specs:
         )
 
     def __init__(self, input_data_filepath, output_data_root_folder_path):
+        #将输入路径转换为 Path 对象，目的是统一路径的数据类型，方便后续进行路径操作。
         input_data_filepath = Path(input_data_filepath)
         output_data_root_folder_path = Path(output_data_root_folder_path)
 
+        #创建 RawData 对象
+        #这里作者给内部类和实例属性使用了相同的名称
+        #前者是Specs实例属性，后者是内部的类
         self.RawData = self.RawData(input_data_filepath)
         self.Protein = self.Protein(self.RawData.protein)
         self.Ligand = self.Ligand(self.RawData.ligand)
@@ -70,7 +79,9 @@ class Specs:
 
     class RawData:
         def __init__(self, input_data_filepath):
+            #保存输入文件路径
             self.filepath = input_data_filepath
+            #读取 CSV 文件，把表格保存到all_data
             self.all_data = io.create_dataframe_from_csv_input_file(
                 input_data_filepath=input_data_filepath,
                 list_of_index_column_names=[
@@ -86,8 +97,11 @@ class Specs:
                     index_name=subject_name.value,
                     column_name=Consts.DataFrame.ColumnNames.VALUE.value,
                 )
+                #动态设置属性 setattr()
                 setattr(self, subject_name.name.lower(), subject_data)
+#到这里，CSV 文件中的数据就已经完成了读取和分类。
 
+    #Protein 类
     class Protein:
         def __init__(self, input_protein_data):
             self.input_type = Consts.Protein.InputTypes(
@@ -331,3 +345,10 @@ class Specs:
             for folder_name in Consts.Output.FolderNames:
                 folder_path = io.create_folder(folder_name.value, output_path)
                 setattr(self, folder_name.name.lower(), folder_path)
+'''
+主要完成三个任务。
+1. 保存输出根目录。
+2. 自动创建各个阶段的输出文件夹。
+3. 将文件夹路径保存成实例属性。
+'''
+

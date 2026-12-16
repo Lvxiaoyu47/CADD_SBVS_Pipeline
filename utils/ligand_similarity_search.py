@@ -56,6 +56,7 @@ class LigandSimilaritySearch:
             similarity_search_output_path / "analogs_all.csv"
         )
 
+        #首先创建一个空字典
         analogs_dict = {}
         for analog_cid in (
             self.all_analogs.sort_values(by="drug_score_total", ascending=False)

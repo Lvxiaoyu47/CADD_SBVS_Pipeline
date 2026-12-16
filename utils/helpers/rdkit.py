@@ -5,6 +5,7 @@ import numpy as np
 
 def create_molecule_object(input_type, input_value):
     functions = {
+        #作者将函数保存在了字典中
         "smiles": Chem.MolFromSmiles,
         "inchi": Chem.MolFromInchi,
         "smarts": Chem.MolFromSmarts,
