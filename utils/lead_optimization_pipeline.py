@@ -37,7 +37,7 @@ class LeadOptimizationPipeline:
 #调用这个方法时，Python 会自动将调用它的类传递给第一个参数 cls。
 #作者希望使用者能够直接通过类名调用整个工作流。LeadOptimizationPipeline.run(...)
     @classmethod
-    def run(
+    def run(# 在类方法内部，通过 cls 创建当前类的一个实例
         cls,
         project_name,
         input_data_filepath,#输入配置文件路径
